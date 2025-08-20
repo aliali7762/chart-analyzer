@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>محلل صور الشارت (Pocket Option / Quotex)</title>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+  <style>
+    body {
+      background: #0b1220;
+      color: #e8f0ff;
+      font-family: Tahoma, Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    .card {
+      background: #111a2e;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 12px rgba(0,0,0,0.5);
+    }
+    input[type=file] {
+      margin: 15px 0;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 10px;
+      background: #253251;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      text-align: left;
+      direction: ltr;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>📊 محلل صور الشارت</h2>
+    <p>ارفع صورة الشارت وسنحاول قراءة البيانات منها تلقائياً.</p>
+    <input type="file" id="upload" accept="image/*" />
+    <div id="status">⚡ بانتظار رفع الصورة...</div>
+    <div id="output" class="result"></div>
+  </div>
+
+  <script>
+    const upload = document.getElementById("upload");
+    const status = document.getElementById("status");
+    const output = document.getElementById("output");
+
+    upload.addEventListener("change", async () => {
+      const file = upload.files[0];
+      if (!file) return;
+      status.textContent = "⏳ جاري التحليل...";
+
+      const { data: { text } } = await Tesseract.recognize(file, 'eng+ara', {
+        logger: m => console.log(m)
+      });
+
+      status.textContent = "✅ التحليل مكتمل";
+      output.textContent = text || "لم يتم استخراج نص من الصورة";
+    });
+  </script>
+</body>
+</html>
